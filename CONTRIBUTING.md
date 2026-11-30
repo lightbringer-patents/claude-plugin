@@ -40,9 +40,8 @@ checks. Keep it to files the directory accepts:
 
 ## Skills
 
-`skills/` is a copy. Release preparation writes it from the Lightbringer service
-repository, where the skills are maintained together with the MCP service. Change
-a skill at its source: ask a Lightbringer maintainer. Release preparation stops
-when this copy holds content that the source does not.
+Lightbringer maintains the skills outside this repository and publishes them in
+`skills/` with each package release. Leave `skills/` unchanged here; to suggest a
+change to a skill, open an issue.
 
 Read the repository-root `README.md` for repository-specific work.
