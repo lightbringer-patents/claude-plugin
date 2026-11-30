@@ -38,4 +38,11 @@ checks. Keep it to files the directory accepts:
 - Do not add credentials such as passwords, access keys, client secrets or
   tokens, real or placeholder. The connector signs in with OAuth and needs none.
 
+## Skills
+
+`skills/` is a copy. Release preparation writes it from the Lightbringer service
+repository, where the skills are maintained together with the MCP service. Change
+a skill at its source: ask a Lightbringer maintainer. Release preparation stops
+when this copy holds content that the source does not.
+
 Read the repository-root `README.md` for repository-specific work.
