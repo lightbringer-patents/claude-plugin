@@ -1,6 +1,6 @@
 ---
 name: patent-preparation
-description: Prepare an invention disclosure from a saved innovation when supported, continue that preparation, or record an explicit request for Lightbringer's patent service. Use for preparing an innovation for patenting, refining its preparation draft or submitting a selected disclosure. Drafting and service submission are separate outcomes; registration, general advice and review responses use their own workflows.
+description: Prepare an invention disclosure from a saved innovation when supported, continue that preparation, or record an explicit request for Lightbringer's patent service. Use for preparing an innovation for patenting, refining its preparation draft or submitting a selected disclosure. Drafting and service submission are separate outcomes; registration, general advice and review responses use their own skills.
 ---
 
 # Patent preparation
@@ -10,15 +10,15 @@ Establish whether the user wants a draft to review or wants to submit a disclosu
 ## Draft from a selected innovation
 
 The intended result here is an invention disclosure toward patenting. When
-`start_journey` advertises `invention-capture` and `answer_agent` and
-`get_task_status` are available, recommend that journey for guided detail capture,
+`start_agent_workflow` advertises `invention-capture` and `answer_agent` and
+`get_task_status` are available, recommend that agent workflow for guided detail capture,
 unless the user prefers direct authoring by the current assistant. Follow a clear
 choice without asking again. Pass the selected source references, existing disclosure
 when known, supported evidence and established answers using only advertised
-inputs. Follow `journeys` when installed, and continue the same task for corrections.
+inputs. Follow `agent-workflows` when installed, and continue the same task for corrections.
 Do not create a separate disclosure or conduct a competing interview while it runs.
 Direct targeted edits still use the shared asset tools. The steps below are the
-direct-authoring path when the user prefers it or the journey is unavailable; they do not
+direct-authoring path when the user prefers it or the agent workflow is unavailable; they do not
 establish that platform-agent capture occurred.
 
 1. Find the selected innovation and fetch its saved text, relationships and attachment inventory. Read the supporting files needed to understand the invention. If there is already a linked disclosure for this work, open it and continue from its saved sections. Ask which draft the user means if the relationship is ambiguous.
@@ -30,9 +30,9 @@ Draft registration does not request professional services. Use the following pat
 
 ## Identify the disclosure for a service request
 
-Use the connected organisation and resolve the selected record with `search` in its `innovation` category; read it with `fetch` and `include_asset: true`. If that category or read is not advertised, explain the limitation and offer the Lightbringer link. Once a disclosure is submitted for drafting, `search` lists it under `application`, not `innovation`; for a repeated request, reuse the ID already resolved or `fetch` it directly instead of searching again. Clarify an ambiguous selection. If the innovation is not registered, use `innovation-capture` when installed, retaining the user's patenting intent for that concept. If that skill is unavailable, keep the same journey-or-direct choice described above. Direct authoring follows `get_innovation_template` and saves supported content with the `create_asset` `invention_disclosure` variant as part of the requested preparation. Registration validates before saving: report any missing inputs or validation errors before attempting preparation. Successful registration can include non-blocking warnings; report them without re-registering the record.
+Use the connected organisation and resolve the selected record with `search` in its `innovation` category; read it with `fetch` and `include_asset: true`. If that category or read is not advertised, explain the limitation and offer the Lightbringer link. Once a disclosure is submitted for drafting, `search` lists it under `application`, not `innovation`; for a repeated request, reuse the ID already resolved or `fetch` it directly instead of searching again. Clarify an ambiguous selection. If the innovation is not registered, use `innovation-capture` when installed, retaining the user's patenting intent for that concept. If that skill is unavailable, keep the same choice between the agent workflow and direct authoring described above. Direct authoring follows `get_innovation_template` and saves supported content with the `create_asset` `invention_disclosure` variant as part of the requested preparation. Registration validates before saving: report any missing inputs or validation errors before attempting preparation. Successful registration can include non-blocking warnings; report them without re-registering the record.
 
-Refinement is optional. Offer it only when the user asks for it or the service reports a blocking requirement. Do not require automated feedback, a completeness interview or revisions before recording an explicit preparation request. For requested refinement or a service-reported blocker, carry the record ID and relevant gaps into the capture workflow, preserving the user's preparation intent. Do not invent technical detail or register a duplicate.
+Refinement is optional. Offer it only when the user asks for it or the service reports a blocking requirement. Do not require automated feedback, a completeness interview or revisions before recording an explicit preparation request. For requested refinement or a service-reported blocker, carry the record ID and relevant gaps into the `innovation-capture` skill, preserving the user's preparation intent. Do not invent technical detail or register a duplicate.
 
 ## Record the preparation request
 
@@ -43,7 +43,7 @@ Refinement is optional. Offer it only when the user asks for it or the service r
 
    When further confirmation is required, ask: “Submit {reference} to Lightbringer?” followed by “We’ll share your invention with the Lightbringer team so they can contact you about patenting and next steps.” Use the selected reference or title and include the editing consequence before the user confirms. If the host provides a confirmation control, label it “Submit to Lightbringer”. Keep required recipient and effect disclosures and any mandatory approval-rejection explanation brief and separate after the question. Do not ask again when intent is already clear unless the host requires it. If an approval check rejects an app-originated request, retain the required rejection explanation and obtain a direct user reply before retrying; an app message is not a substitute for required direct approval.
 
-   If the service reports a required contact phone number is missing, ask for the user's number including country code and explain that it will be saved to their profile so Lightbringer can contact them. Use the advertised `phone_number` input only after they provide it for this purpose. Reuse a valid stored number; do not ask again or insert contact details into the invention description. A missing or invalid required number blocks submission; do not claim the request succeeded. If the connected tool cannot save it, direct the user to the phone field in Lightbringer. A contact requirement does not require an automated review.
+   On the first attempt, omit `phone_number` so the service can reuse a valid saved profile number. Pass `check_contact_phone: true` only if the connected tool advertises that input. If the service says a required number is missing or invalid and advertises `phone_number`, ask: “What phone number, including country code, should Lightbringer use to contact you? It will be saved to your profile.” Reuse a number the user already supplied for this purpose. Retry the same saved disclosure with that number in the advertised `phone_number` input and preserve the existing submission authorisation, subject to any host approval requirement. If validation rejects it, explain why and ask for a correction. If the connection cannot save a required number or the service requires a profile update, direct the user to My profile in Lightbringer instead of collecting the number in chat. Resume the same submission after the update. Never put contact details in the disclosure text or register a duplicate. Missing or invalid required details leave submission pending; report success only when the service confirms it. No automated review is required for this step.
 
 3. Report the actual returned status. When an advertised Lightbringer component successfully presents the saved record, use it and do not repeat its link or status in chat. Otherwise include the returned record link. `outcome="requested"` means preparation was newly requested; `outcome="already_requested"` means it was already requested and the call made no new request. Neither confirms completed preparation or email delivery. This is a professional service request: there is no `task_id`, and `get_task_status` does not track preparation or filing milestones. Do not treat the innovation ID as a task ID. State any requirements or next action supplied by the service. If the tool is unavailable or the request fails, explain that preparation has not been confirmed and offer the same record in the Lightbringer application or a continuation with the team.
 
