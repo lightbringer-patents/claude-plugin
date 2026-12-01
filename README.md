@@ -90,7 +90,7 @@ Version 1.10.7 is prepared with eleven self-contained workflow skills, portfolio
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing this repository. It is public, and the guide sets out what may be published here.
 
-The `skills/` tree is a verbatim mirror of [agent-plugin](https://github.com/lightbringer-patents/agent-plugin). Make shared skill changes only there. Release preparation replaces this tree with a copy of that one, so a skill edit made here does not last. Keep `.claude-plugin/` and `.mcp.json` metadata separate. See [the distribution guide](https://github.com/lightbringer-patents/agent-plugin/blob/main/DISTRIBUTION.md).
+The `skills/` tree is identical to the one in [agent-plugin](https://github.com/lightbringer-patents/agent-plugin). Lightbringer maintains the skills outside both repositories and publishes them with each package release, so a skill edit made here does not last. To suggest a change to a skill, open an issue. Keep `.claude-plugin/` and `.mcp.json` metadata separate. See [the distribution guide](https://github.com/lightbringer-patents/agent-plugin/blob/main/DISTRIBUTION.md).
 
 Before release, validate both manifests and the skills explicitly:
 
