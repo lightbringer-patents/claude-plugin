@@ -38,4 +38,10 @@ checks. Keep it to files the directory accepts:
 - Do not add credentials such as passwords, access keys, client secrets or
   tokens, real or placeholder. The connector signs in with OAuth and needs none.
 
+## Skills
+
+Lightbringer maintains the skills outside this repository and publishes them in
+`skills/` with each package release. Leave `skills/` unchanged here; to suggest a
+change to a skill, open an issue.
+
 Read the repository-root `README.md` for repository-specific work.
