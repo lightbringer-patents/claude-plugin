@@ -1,7 +1,7 @@
 {
   "name": "lightbringer",
   "displayName": "Lightbringer",
-  "version": "1.10.8",
+  "version": "1.10.9",
   "description": "Patent service in your chat",
   "author": {
     "name": "Lightbringer AB",
@@ -23,7 +23,7 @@
     "onboarding",
     "novelty-exploration",
     "navigation",
-    "journeys"
+    "agent-workflows"
   ],
   "privacyPolicyUrl": "https://lightbringer.com/about/legal/privacy-policy",
   "icon": "./.claude-plugin/icon.png",
