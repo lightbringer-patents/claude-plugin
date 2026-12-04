@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.11 — Prepared
+
+- Mirror the agent-workflows, innovation-capture and setup skills from the canonical agent-plugin release 5.8.4.
+- Send the agent's questions to the user, and answer only with what the user gave or approved. Start an agent workflow with the inputs that the user gave or approved for the request.
+- When a finished agent workflow names a saved report or an app that displays its result, show it with that tool.
+- Bump the package version so installed clients can detect the update. Tools and sign-in behaviour are unchanged. Host acceptance and publication remain separate.
+
 ## 1.10.8 — Prepared
 
 - Route lightweight ideas to innovation assets; recommend the advertised journey for disclosure detail capture, with direct template authoring by user preference or when the journey is unavailable. Preserve the same task after a journey starts and keep patent-service submission separate.
