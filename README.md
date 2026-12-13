@@ -114,6 +114,11 @@ Cowork. In Claude Code, you can also use the commands below.
   records the technical information needed for further work. Requesting professional
   preparation is a separate action. A confirmed request does not mean preparation
   or filing has been completed.
+- **Public search providers receive your query terms.** These can reveal
+  unpublished inventions. General terms may be enough. You can tell Claude
+  which details to share and with which provider. If you ask for an independent
+  search during a Lightbringer agent workflow, Claude should present its
+  findings separately from the workflow result.
 - **Automated feedback and public patent searches have limits.** They do not
   establish novelty, freedom to operate, current ownership or legal status, and
   automated feedback is not an attorney review. Professional services are delivered
