@@ -81,6 +81,13 @@ confirm completed preparation or filing. There is no MCP endpoint for tracking
 professional-service milestones. Refinement and automated feedback are optional;
 an explicit preparation request does not require either first. Agents cannot make payments.
 
+Where supported, `contact_channel` selects `email` (the default), `phone` or
+`meeting`. For a phone reply, use `check_contact_phone` to check whether the
+user needs to supply `phone_number` with a country code. For a meeting, confirm
+the user's chosen free slot before sending `meeting_start_time` in UTC and
+`meeting_timezone` as an IANA time zone. This books a meeting and sends an
+invitation. Report a booking only when the result confirms the booked time.
+
 See the [capture skill](../skills/innovation-capture/SKILL.md) and
 [preparation skill](../skills/patent-preparation/SKILL.md) for the full workflows.
 
@@ -154,6 +161,14 @@ tool inputs, formats, limits, confirmation and recovery procedures. It uses the
 API's existing destination and identifier names; those names are unchanged by
 the document-storage terminology in this guide.
 
+## Review comments
+
+Request `include_asset_id: true` from `get_review` when supported. With an
+`asset_id`, read the asset and its threads with `fetch`. After the user approves
+the wording and destination, use `comment` on that asset for passage comments
+and thread replies. Without an asset, keep that feedback as a draft and offer
+to continue in Lightbringer. General review remarks use `add_discussion_comment`.
+
 ## Agent workflow compatibility
 
 The `agent-workflows` skill uses `start_agent_workflow` only when the connection
@@ -161,6 +176,10 @@ also supports answering workflow questions and following progress. It selects a
 workflow from the tool's description and reads the result from `agent_workflow`.
 Where `show_report` is available, a saved report can open in its report view;
 otherwise present it as text.
+
+Where available, `show_next_steps` displays a completed Next steps workflow
+result using its `task_id`. It does not start a workflow or approve any action.
+If the view is unavailable, present the result as text.
 
 Earlier plugin packages look for the retired `start_journey` tool. Update the
 plugin to use the current agent workflows. If `start_agent_workflow` is unavailable
