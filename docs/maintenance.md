@@ -16,6 +16,21 @@ skill changes through an issue. Keep Claude-specific metadata in `.claude-plugin
 and `.mcp.json` separate from the shared skills. See the
 [distribution guide](https://github.com/lightbringer-patents/agent-plugin/blob/main/DISTRIBUTION.md).
 
+## Branches and validation
+
+Use `dev` for integration. After reviewing the proposed changes, a maintainer
+runs the external package validator on the proposed merge. It checks the
+branch, package contents, managed files and manifests, then reports the
+`validate` status to GitHub. Repeat validation if either branch moves.
+Keep validation scripts and workflows outside this repository.
+
+Prepare releases from the current `dev` revision on a `release/service-*`
+branch and open a pull request to `main`. A passing check does not authorize
+a release. Observe any release hold, including for documentation changes.
+After a release merges, branch from `dev` as `sync/main-<version>`, merge
+`main` into that branch and open a pull request to `dev`. Preserve the
+released version, icon and skills together with any newer development work.
+
 ## Validate and release
 
 From the repository root, validate both manifests and the skills:

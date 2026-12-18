@@ -38,6 +38,17 @@ checks. Keep it to files the directory accepts:
 - Do not add credentials such as passwords, access keys, client secrets or
   tokens, real or placeholder. The connector signs in with OAuth and needs none.
 
+## Pull requests
+
+Start development from `dev` and target `dev` with your pull request. Both
+branches are public. Keep the package version, bundled icon and shared skills
+unchanged during development. Reserve `main` for reviewed releases.
+
+Both branches require a pull request, resolved discussions, a current
+`validate` status and a merge commit. Peer approval is optional on `dev`
+and required on `main`. A maintainer runs validation outside the plugin
+package. See [maintenance and releases](docs/maintenance.md#branches-and-validation).
+
 ## Skills
 
 Lightbringer maintains the skills outside this repository and publishes them in
