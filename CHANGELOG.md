@@ -1,14 +1,42 @@
 # Changelog
 
+## 1.10.11 — Prepared
+
+- Mirror the agent-workflows, innovation-capture and setup skills from the canonical agent-plugin release 5.8.4.
+- Send the agent's questions to the user, and answer only with what the user gave or approved. Start an agent workflow with the inputs that the user gave or approved for the request.
+- When a finished agent workflow names a saved report or an app that displays its result, show it with that tool.
+- Bump the package version so installed clients can detect the update. Tools and sign-in behaviour are unchanged. Host acceptance and publication remain separate.
+
+## 1.10.8 — Prepared
+
+- Route lightweight ideas to innovation assets; recommend the advertised journey for disclosure detail capture, with direct template authoring by user preference or when the journey is unavailable. Preserve the same task after a journey starts and keep patent-service submission separate.
+
+- Consolidate guided capture, source exploration and direct saves from the canonical agent-plugin release 5.7.5.
+- Use the advertised capture journey for guided work, including an unsaved read-only draft; preserve attributed source passages and verify direct saves.
+- Remove the retired innovation-tool fallbacks. Missing shared reads or disclosure writers leave the work pending with a Lightbringer continuation.
+- Retain the released Strategy purpose and scope guidance, report presentation, all eleven workflows and the canonical-source contribution policy.
+- Host acceptance and publication remain separate from source and package validation.
+
+## 1.10.7 — Prepared
+
+- Clarify that shared skills are edited only in the canonical agent-plugin repository; release preparation replaces the mirrored skill tree here. Includes #39.
+- Bump the package version so installed clients can detect the documentation update. Skills, tools and sign-in behaviour are unchanged. Host acceptance and publication remain separate.
+
+## 1.10.6 — Prepared
+
+- Start Strategy work with an evidence-based purpose and scope for the user to correct, including when no product is defined.
+- Mirror the current eleven canonical workflow skills, including shared disclosure capture, report presentation and record comments.
+- Preserve the existing plugin identity, directory metadata and bundled icon.
+
 ## 1.10.5 — Prepared
 
-- Align the shared file-upload references with the canonical skills: when host network settings block an upload, identify the upload hostname so the user can allow it and retry. Keep the manual continuation and upload-confirmation requirements.
-- Retain the approved PNG logo from 1.10.4. Host acceptance and publication remain separate.
+- Move the contributor policy into `CONTRIBUTING.md` and remove the agent instruction files `AGENTS.md` and `.claude/CLAUDE.md`, which the directory no longer accepts in plugin packages. The README links to the contributor guide. Skills, tools and sign-in behaviour are unchanged.
+- Bump the package version so installed clients can detect the change. Host acceptance and publication remain separate.
 
 ## 1.10.4 — Prepared
 
-- Update the plugin icon to the approved white-on-dark logo, rendered from its SVG with the original padding and proportions preserved.
-- Keep workflow skills, the MCP connection and tool-call icons unchanged. Host acceptance and publication remain separate.
+- Describe the bundled icon in the README's directory listing section without naming its file path. The icon and manifest are unchanged. Skills, tools and sign-in behaviour are unchanged.
+- Bump the package version so installed clients can detect the change. Host acceptance and publication remain separate.
 
 ## 1.10.3 — Prepared
 
